@@ -36,7 +36,3 @@ config.json
 # Rust
 target/
 *.before_bias
-
-# Rust
-target/
-*.before_bias
