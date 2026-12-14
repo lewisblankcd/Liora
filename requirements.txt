@@ -1,0 +1,39 @@
+# Core dependencies
+fastapi==0.109.0
+uvicorn==0.27.0
+pydantic==2.5.3
+
+# Hardware & sensors
+RPi.GPIO==0.7.0
+Adafruit-DHT==1.2.4
+board==1.0
+busio==5.2.0
+
+# Scientific & ML
+numpy==1.24.3
+scipy==1.11.4
+scikit-learn==1.3.2
+pandas==2.1.4
+
+# Optimization
+scipy==1.11.4
+deap==1.4.1
+
+# Rust FFI
+maturin==1.4.0
+
+# Web & async
+aiohttp==3.9.1
+websockets==12.0
+
+# Utilities
+pyyaml==6.0.1
+python-dotenv==1.0.0
+
+# Testing
+pytest==7.4.3
+pytest-asyncio==0.21.1
+
+# Visualization (optional)
+plotly==5.18.0
+matplotlib==3.8.2

@@ -1,0 +1,22 @@
+[package]
+name = "non_convex_optimizer"
+version = "0.1.0"
+edition = "2021"
+description = "Hybrid non-convex optimizer exposed to Python via PyO3"
+authors = ["K"]
+license = "MIT"
+
+[lib]
+name = "non_convex_optimizer"
+crate-type = ["cdylib"]
+
+[dependencies]
+ndarray = "0.15"
+rand = "0.8"
+pyo3 = { version = "0.21", features = ["extension-module"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true

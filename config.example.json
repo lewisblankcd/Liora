@@ -1,0 +1,92 @@
+{
+  "system": {
+    "name": "LIORA Smart Cold Storage",
+    "version": "1.1.0-research-aligned",
+    "debug": false
+  },
+  "sensors": {
+    "temperature": {
+      "enabled": true,
+      "gpio_pin": 4,
+      "type": "DHT22",
+      "poll_interval_ms": 100
+    },
+    "humidity": {
+      "enabled": true,
+      "gpio_pin": 4,
+      "type": "DHT22",
+      "poll_interval_ms": 100
+    },
+    "current": {
+      "enabled": true,
+      "gpio_pin": 14,
+      "type": "ACS712",
+      "adc_channel": 0,
+      "poll_interval_ms": 50,
+      "sensitivity_mv_a": 185
+    },
+    "voltage": {
+      "enabled": true,
+      "gpio_pin": 15,
+      "type": "ADC",
+      "adc_channel": 1,
+      "poll_interval_ms": 100
+    },
+    "door_sensor": {
+      "enabled": true,
+      "gpio_pin": 17,
+      "type": "digital",
+      "poll_interval_ms": 500
+    }
+  },
+  "peltier": {
+    "pwm_pin": 18,
+    "pwm_frequency_hz": 1000,
+    "min_duty_cycle": 0.0,
+    "max_duty_cycle": 1.0,
+    "safe_shutdown_duty": 0.0
+  },
+  "control": {
+    "target_temperature_c": 4.0,
+    "max_temperature_c": 8.0,
+    "min_temperature_c": 0.0,
+    "max_current_a": 5.0,
+    "max_voltage_v": 12.0,
+    "control_loop_hz": 10
+  },
+  "optimization": {
+    "srg": {
+      "learning_rate": 0.001,
+      "momentum": 0.9,
+      "variance_reduction": true
+    },
+    "non_convex": {
+      "method": "hybrid",
+      "generations": 100,
+      "population_size": 20,
+      "temperature": 100.0,
+      "cooling_rate": 0.95
+    },
+    "hybrid": {
+      "srg_weight": 0.7,
+      "non_convex_every_n_cycles": 10
+    }
+  },
+  "preprocessing": {
+    "filter_type": "ema",
+    "ema_alpha": 0.3,
+    "window_size": 10,
+    "normalize": true
+  },
+  "logging": {
+    "sensor_log_dir": "logs/sensor_logs/",
+    "prediction_log_dir": "logs/prediction_logs/",
+    "control_log_dir": "logs/control_logs/",
+    "log_interval_ms": 1000
+  },
+  "dashboard": {
+    "port": 8000,
+    "host": "0.0.0.0",
+    "update_interval_ms": 500
+  }
+}

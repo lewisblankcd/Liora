@@ -1,0 +1,24 @@
+[package]
+name = "srg_optimizer"
+version = "0.1.0"
+edition = "2021"
+description = "Rust SRG optimizer exposed to Python via PyO3"
+authors = ["Kimani Nyutu"]
+license = "MIT"
+
+[lib]
+name = "srg_optimizer"
+crate-type = ["cdylib"]
+
+[dependencies]
+# Numerical arrays
+ndarray = "0.15"
+
+# Python bindings
+pyo3 = { version = "0.21", features = ["extension-module"] }
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+strip = true
