@@ -32,3 +32,7 @@ Thumbs.db
 .idea/
 *.swp
 config.json
+
+# Rust
+target/
+*.before_bias
