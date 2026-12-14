@@ -6,7 +6,7 @@ its cooling operation to maintain the required storage temperature while managin
 
 ## About
 
-Liora ddresses the challenge of maintaining reliable temperatures in mobile cold-storage systems while monitoring degradation. It
+Liora adresses the challenge of maintaining reliable temperatures in mobile cold-storage systems while monitoring degradation. It
 is intended for operators and mainteners particularly those used to transport temperature sensitive products such as vaccines.
 It works by processing operating signals on a Raspberry Pi 5, estimating component degradation through a combination of Stochastic 
 Recuirsive gradient and GA/SA that sees the best fit for the system.
